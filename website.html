@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drug Response Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Orbitron:wght@400..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rajdhani:wght@300;400;500;600;700&family=Roboto:ital,wght@0,100..900;1,100..900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        .header{
+            display: flex;
+            flex-direction: row;
+            height: 50px;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .header-left{
+            display: flex;
+            padding-left: 30px
+        }
+
+        .gene{
+            padding-right: 10px;
+            padding-bottom: 12px;
+            font-size: 25px;
+        }
+
+        .name{
+            font-family: DM Sans,sans-serif;
+            color: #6B7280;
+            font-weight: bold;
+            font-size: 20px;
+            padding-top: 7px;
+        }
+
+        .header-right{
+            display: flex;
+        }
+
+        .about,.dataset,.model,.results{
+            font-family: DM Sans,sans-serif;
+            color: #6B7280;
+            padding-right: 30px;
+            font-weight: 900px;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <span class="gene">🧬</span>
+            <span class="name">PrecisionRx</span>
+        </div>
+        <div class="header-right">
+            <div class="about">About</div>
+            <div class="dataset">Dataset</div>
+            <div class="model">Model</div>
+            <div class="results">Results</div>
+        </div>
+    </div>
+</body>
+</html>
