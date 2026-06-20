@@ -1,0 +1,6 @@
+GDSC Tissue descriptor 1,Cancer Type (matching TCGA label),Microsatellite instability Status (MSI),Screen Medium,Growth Properties,CNA,Gene Expression,Methylation,TARGET,TARGET_PATHWAY
+nervous_system,MB,MSS/MSI-L,R,Adherent,Y,Y,Y,TOP1,DNA replication
+skin,SKCM,MSS/MSI-L,D/F12,Adherent,Y,Y,N,Microtubule destabiliser,Mitosis
+urogenital_system,BLCA,MSI-H,R,Semi-Adherent,N,Y,Y,DNA crosslinker,Other
+bone,CESC,MSS/MSI-L,R,Suspension,Y,N,N,Antimetabolite,EGFR signaling
+nervous_system,MB,MSS/MSI-L,R,Adherent,N,Y,Y,Microtubule stabiliser,Apoptosis regulation

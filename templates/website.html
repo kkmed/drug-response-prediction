@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrecisionRx — Drug Response Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <span class="gene">🧬</span>
+            <span class="name">PrecisionRx</span>
+        </div>
+        <div class="header-right">
+            <a class="nav-item" href="#about">About</a>
+            <a class="nav-item" href="#dataset">Dataset</a>
+            <a class="nav-item" href="#model">Model</a>
+            <a class="nav-item" href="#results">Results</a>
+        </div>
+    </div>
+    
+    <div class="title" id="about">
+         <div class="pill">Supervised Learning &middot; Cancer Drug Sensitivity</div>
+         <h1 class="headline-1">Predicting drug response from cancer</h1>
+         <h2 class="headline-2">cell line profiles</h2>
+         <p class="para-line-1">Upload a CSV of cancer cell line features - tissue type, cancer</p>
+         <p class="para-line-2">label, drug target, and pathway - to predict drug sensitivity using</p>
+         <p class="para-line-3">a Logistic Regression classifier trained on GDSC data</p>
+    </div>
+
+    <div class="file-upload" id="dataset">
+        <div class="cell-line-input">CELL LINE INPUT</div>
+        <h2 class="upload-heading">Upload cell line data</h2>
+        <div class="upload-line">Upload a CSV file containing cancer cell line features. Each row should represent one cell line sample.</div>
+        <div class="expected-box">
+            Expected format: one row per cell line, with columns for tissue type, cancer label, MSI
+            status, growth properties, drug targets, and pathway annotations. Download the
+            sample template to see the exact column structure.
+        </div>
+        <div class="upload-box" id="dropZone">
+            <div class="drag-and-drop">Drag & drop your CSV file here</div>
+            <div class="browse-computer">or browse from your computer</div>
+            <div class="csv-only">.csv only</div>
+            
+            <form class="upload-form-container" action="/upload" method="POST" enctype="multipart/form-data">
+                <input type="file" id="fileInput" name="file" accept=".csv" style="display:none;">
+                <button class="browse-files" type="button" id="browseBtn">&#10514; Browse file</button>
+                <button class="submit-btn" type="submit" id="uploadSubmitBtn" style="display:none;">Upload</button>
+            </form>
+
+            {% if uploaded %}
+                <p style="color: #22C55E; font-weight: 500; margin-top: 15px;">✓ {{ filename }} uploaded successfully</p>
+            {% endif %}
+        </div>
+        
+         <a href="/downloads" style="text-decoration: none;">
+             <button class="download">&#10515; Download sample template</button>
+         </a>
+         
+         {% if uploaded %}
+            <form action="/result" method="POST">
+                 <button class="run-button">Run prediction on upload file</button>
+            </form>
+         {% endif %}
+    </div>
+
+    <div class="results-section" id="results">
+        <div class="model-output">MODEL OUTPUT</div>
+        <h2 class="pred-result">Prediction results</h2>
+        <div class="info">One row per cell line sample from your uploaded CSV.
+            Confidence scores show how strongly the model assigns each class.
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sample ID</th>
+                    <th>Predicted Class</th>
+                    <th>Sensitive %</th>
+                    <th>Intermediate %</th>
+                    <th>Resistant %</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if results %}
+                   {% for row in results %}
+                   <tr>
+                      <td>{{ row.sample_id }}</td>
+                      <td>{{ row.predicted_class }}</td>
+                      <td>{{ row.sensitive_pct }}</td>
+                      <td>{{ row.intermediate_pct }}</td>
+                      <td>{{ row.resistant_pct }}</td>
+                   </tr>
+                   {% endfor %}
+                {% else %}
+                   <tr>
+                      <td colspan="5" class="empty-state">— upload a file and run prediction to see results —</td>
+                   </tr>
+                {% endif %}
+            </tbody>
+        </table>
+        
+        {% if results %}
+        <form action="/export" method="GET">
+              <button class="export-button">&#10515; Export result as CSV</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="performance" id="model">
+        <div class="model-perf">MODEL PERFORMANCE</div>
+        <h2 class="eval">Evaluation metrics</h2>
+        <div class="data-info">Performance on the held-out test set from the GDSC dataset</div>
+        <div class="scores">
+            <div class="score-box">
+                <div class="number">0.80</div>
+                <div class="score-name">AUC-ROC</div>
+            </div>
+
+            <div class="score-box">
+                <div class="number">0.67</div>
+                <div class="score-name">Accuracy</div>
+            </div>
+
+            <div class="score-box">
+                <div class="number">0.67</div>
+                <div class="score-name">F1 score</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+            <div class="footer-left">PrecisionRx &middot; GDSC Dataset &middot; Logistic Regression Classifier</div>
+            <div class="footer-right">Built with scikit-learn</div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
