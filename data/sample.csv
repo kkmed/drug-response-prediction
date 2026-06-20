@@ -1,6 +1,0 @@
-CELL_LINE_NAME,TCGA_DESC,TISSUE_DESCRIPTOR,MSI,GROWTH_PROPERTIES,DRUG_NAME,DRUG_TARGETS,PATHWAY
-MCF7,BRCA,breast,MSS,Adherent,Erlotinib,EGFR,EGFR signaling
-A549,LUAD,lung,MSS,Adherent,Gefitinib,EGFR,EGFR signaling
-HCT116,COREAD,large_intestine,MSI-H,Adherent,Imatinib,BCR-ABL,BCR-ABL signaling
-HELA,CESC,cervix,MSS,Adherent,Lapatinib,EGFR/HER2,EGFR signaling
-K562,LAML,haematopoietic,MSS,Suspension,Sorafenib,RAF/VEGFR,RAF signaling
